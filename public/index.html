@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图片目标大小压缩</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="intro">
+          <p class="eyebrow">Local Image Compressor</p>
+          <h1 id="page-title">图片压缩到指定大小</h1>
+          <p class="summary">上传图片，输入目标体积，系统会优先保持原尺寸和原格式，尽量以最高可用质量压缩。</p>
+        </div>
+
+        <form class="panel" id="compress-form">
+          <label class="dropzone" id="dropzone">
+            <input id="file-input" name="images" type="file" accept="image/*" multiple>
+            <span class="dropzone-title">选择图片或拖到这里</span>
+            <span class="dropzone-meta">支持 JPG、PNG、WebP、AVIF、TIFF，最多 20 张</span>
+          </label>
+
+          <div class="controls">
+            <label class="field">
+              <span>目标大小</span>
+              <input id="target-size" name="targetSize" type="number" min="5" step="1" value="500" required>
+            </label>
+
+            <label class="field">
+              <span>单位</span>
+              <select id="target-unit" name="unit">
+                <option value="KB">KB</option>
+                <option value="MB">MB</option>
+              </select>
+            </label>
+
+            <fieldset class="option-group mode-group">
+              <legend>模式</legend>
+              <label>
+                <input type="radio" name="mode" value="normal" checked>
+                <span>完整图片压缩</span>
+              </label>
+              <label>
+                <input type="radio" name="mode" value="crop">
+                <span>中心截取多版本</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="option-group crop-group" id="crop-options" hidden>
+              <legend>截取比例</legend>
+              <label>
+                <input type="checkbox" name="cropPercents" value="100" checked>
+                <span>100%</span>
+              </label>
+              <label>
+                <input type="checkbox" name="cropPercents" value="90" checked>
+                <span>90%</span>
+              </label>
+              <label>
+                <input type="checkbox" name="cropPercents" value="80" checked>
+                <span>80%</span>
+              </label>
+              <label>
+                <input type="checkbox" name="cropPercents" value="70" checked>
+                <span>70%</span>
+              </label>
+              <label>
+                <input type="checkbox" name="cropPercents" value="60">
+                <span>60%</span>
+              </label>
+              <label>
+                <input type="checkbox" name="cropPercents" value="50">
+                <span>50%</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="option-group size-group">
+              <legend>输出尺寸</legend>
+              <label class="toggle-line">
+                <input id="use-fixed-size" type="checkbox" name="useFixedSize">
+                <span>指定最大宽高</span>
+              </label>
+              <div class="size-fields" id="fixed-size-fields" hidden>
+                <label class="field">
+                  <span>宽度(px)</span>
+                  <input id="target-width" name="targetWidth" type="number" min="1" step="1" inputmode="numeric" placeholder="如 1200">
+                </label>
+                <label class="field">
+                  <span>高度(px)</span>
+                  <input id="target-height" name="targetHeight" type="number" min="1" step="1" inputmode="numeric" placeholder="如 1680">
+                </label>
+                <label class="lock-field">
+                  <input id="lock-aspect-ratio" type="checkbox" name="lockAspectRatio" checked>
+                  <span>按原图宽高比计算</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button class="primary-action" id="compress-button" type="submit">开始压缩</button>
+          </div>
+        </form>
+
+        <div class="batch-actions" id="batch-actions" hidden>
+          <div>
+            <strong>批量结果已生成</strong>
+            <span id="batch-summary"></span>
+          </div>
+          <a class="batch-download" id="batch-download" href="#" download>批量下载全部</a>
+        </div>
+
+        <section class="file-list" id="file-list" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <template id="file-row-template">
+      <article class="file-row">
+        <img class="thumb" alt="">
+        <div class="file-main">
+          <div class="file-head">
+            <h2 class="file-name"></h2>
+            <span class="status-badge"></span>
+          </div>
+          <dl class="stats">
+            <div>
+              <dt>原始大小</dt>
+              <dd class="original-size">-</dd>
+            </div>
+            <div>
+              <dt>压缩后</dt>
+              <dd class="compressed-size">-</dd>
+            </div>
+            <div>
+              <dt>尺寸</dt>
+              <dd class="dimensions">-</dd>
+            </div>
+            <div>
+              <dt>质量</dt>
+              <dd class="quality">-</dd>
+            </div>
+          </dl>
+          <p class="message"></p>
+          <div class="variant-list"></div>
+        </div>
+        <a class="download-link" href="#" download hidden>下载</a>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

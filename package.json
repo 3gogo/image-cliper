@@ -1,0 +1,24 @@
+{
+  "name": "image-compressor-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local web UI for compressing images to a target file size.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "app:start": "node scripts/service.js start",
+    "app:stop": "node scripts/service.js stop",
+    "app:status": "node scripts/service.js status",
+    "app:restart": "node scripts/service.js restart",
+    "test": "node --check src/server.js && node --check scripts/service.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "multer": "^2.0.2",
+    "sharp": "^0.33.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
